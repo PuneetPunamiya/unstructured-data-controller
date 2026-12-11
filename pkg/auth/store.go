@@ -26,7 +26,7 @@ import (
 // OAuthClient represents a dynamically registered OAuth client (RFC 7591).
 type OAuthClient struct {
 	ClientID                string   `json:"client_id"`
-	ClientSecret            string   `json:"client_secret"`
+	ClientSecret            string   `json:"client_secret"` //nolint:gosec // G117: RFC 7591 registration response
 	RedirectURIs            []string `json:"redirect_uris"`
 	GrantTypes              []string `json:"grant_types"`
 	ResponseTypes           []string `json:"response_types"`
@@ -59,8 +59,8 @@ type AuthorizationCode struct {
 
 // ExternalToken holds the token received from the upstream SSO provider.
 type ExternalToken struct {
-	AccessToken  string `json:"access_token"`
-	RefreshToken string `json:"refresh_token,omitempty"`
+	AccessToken  string `json:"access_token"`            //nolint:gosec // G117: decoded from the token endpoint response
+	RefreshToken string `json:"refresh_token,omitempty"` //nolint:gosec // G117: decoded from the token endpoint response
 	TokenType    string `json:"token_type"`
 	ExpiresIn    int    `json:"expires_in,omitempty"`
 	Scope        string `json:"scope,omitempty"`

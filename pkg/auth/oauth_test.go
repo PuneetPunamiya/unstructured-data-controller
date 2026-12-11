@@ -676,3 +676,17 @@ func TestSubjectOf(t *testing.T) {
 		})
 	}
 }
+
+func TestOAuthConfigJSONOmitsClientSecret(t *testing.T) {
+	encoded, err := json.Marshal(OAuthConfig{ClientID: "client-id", ClientSecret: "client-secret-value"})
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+
+	if !strings.Contains(string(encoded), "client-id") {
+		t.Errorf("encoded config %s is missing the client ID", encoded)
+	}
+	if strings.Contains(string(encoded), "client-secret-value") {
+		t.Errorf("encoded config %s contains the secret", encoded)
+	}
+}

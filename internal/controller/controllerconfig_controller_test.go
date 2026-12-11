@@ -18,6 +18,7 @@ package controller
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"maps"
@@ -734,4 +735,12 @@ func TestSetCacheClient(t *testing.T) {
 			assert.Same(t, current, CacheClient, "the shared group memberships must survive")
 		})
 	}
+}
+
+func TestModelCredentialsJSONOmitsAPIKey(t *testing.T) {
+	encoded, err := json.Marshal(ModelCredentials{Endpoint: "https://embed.example.com", APIKey: "api-key-value"})
+	require.NoError(t, err)
+
+	assert.Contains(t, string(encoded), "https://embed.example.com")
+	assert.NotContains(t, string(encoded), "api-key-value")
 }

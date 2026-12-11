@@ -27,8 +27,8 @@ import (
 type AWSConfig struct {
 	Region          string `json:"region"`
 	AccessKeyID     string `json:"accessKeyId"`
-	SecretAccessKey string `json:"secretAccessKey"`
-	SessionToken    string `json:"sessionToken"`
+	SecretAccessKey string `json:"-"`
+	SessionToken    string `json:"-"`
 	Endpoint        string `json:"endpoint"`
 }
 

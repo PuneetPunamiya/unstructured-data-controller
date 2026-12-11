@@ -279,3 +279,11 @@ func TestRerankRequestSuppressesDocumentEcho(t *testing.T) {
 	assert.False(t, got.ReturnDocuments,
 		"documents must not be echoed back: the response would then be as large as the request")
 }
+
+func TestHTTPClientConfigJSONOmitsAPIKey(t *testing.T) {
+	encoded, err := json.Marshal(HTTPClientConfig{Endpoint: "https://rerank.example.com", APIKey: "api-key-value"})
+	require.NoError(t, err)
+
+	assert.Contains(t, string(encoded), "https://rerank.example.com")
+	assert.NotContains(t, string(encoded), "api-key-value")
+}

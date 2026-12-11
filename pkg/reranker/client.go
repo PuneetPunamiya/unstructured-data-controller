@@ -90,7 +90,7 @@ type responseWire struct {
 type HTTPClientConfig struct {
 	Endpoint   string
 	AuthFormat string
-	APIKey     string
+	APIKey     string `json:"-"`
 	ModelName  string
 }
 
@@ -138,7 +138,7 @@ func (c *HTTPClient) Rerank(ctx context.Context, query string, documents []strin
 		req.Header.Set("Authorization", fmt.Sprintf("%s %s", c.Config.AuthFormat, c.Config.APIKey))
 	}
 
-	resp, err := c.Client.Do(req)
+	resp, err := c.Client.Do(req) //nolint:gosec // G704: endpoint is operator configuration, not request input
 	if err != nil {
 		return nil, fmt.Errorf("sending rerank request: %w", err)
 	}

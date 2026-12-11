@@ -247,11 +247,12 @@ func buildRerankerClient() (reranker.Reranker, int, error) {
 	// it must be visible: the alternative is leaking a credential on every query
 	// with nothing in the logs to say so.
 	if apiKey != "" && !strings.HasPrefix(strings.ToLower(endpoint), "https://") {
+		//nolint:gosec // G706: slog quotes attribute values
 		slog.Warn("RERANKER_API_KEY will be sent over a non-HTTPS connection in cleartext",
 			"endpoint", endpoint)
 	}
 
-	slog.Info("reranker client initialized",
+	slog.Info("reranker client initialized", //nolint:gosec // G706: slog quotes attribute values
 		"endpoint", endpoint, "model", modelName, "candidate_pool", poolDepth)
 
 	return reranker.NewHTTPClient(&reranker.HTTPClientConfig{

@@ -91,7 +91,7 @@ type EmbeddingResponse struct {
 type HTTPClientConfig struct {
 	Endpoint   string
 	AuthFormat string
-	APIKey     string
+	APIKey     string `json:"-"`
 	ModelName  string
 	// RetryPolicy overrides httpclient.DefaultPolicy; nil means the default.
 	RetryPolicy *httpclient.Policy
@@ -157,7 +157,7 @@ func (c *HTTPClient) GenerateEmbeddings(
 		return nil, err
 	}
 
-	resp, err := c.Client.Do(req)
+	resp, err := c.Client.Do(req) //nolint:gosec // G704: endpoint is operator configuration, not request input
 	if err != nil {
 		// A timeout is about this request, which may just be too large, so it
 		// is not reported as the API being down and later files still run.

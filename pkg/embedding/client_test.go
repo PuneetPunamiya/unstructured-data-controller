@@ -18,6 +18,7 @@ package embedding
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -269,4 +270,12 @@ func TestGenerateEmbeddingsTimeoutIsNotAnOutage(t *testing.T) {
 	require.ErrorContains(t, err, "embedding request timed out")
 	assert.NotErrorIs(t, err, ErrUnreachable)
 	assert.False(t, Unavailable(err))
+}
+
+func TestHTTPClientConfigJSONOmitsAPIKey(t *testing.T) {
+	encoded, err := json.Marshal(HTTPClientConfig{Endpoint: "https://embed.example.com", APIKey: "api-key-value"})
+	require.NoError(t, err)
+
+	assert.Contains(t, string(encoded), "https://embed.example.com")
+	assert.NotContains(t, string(encoded), "api-key-value")
 }

@@ -408,7 +408,7 @@ func (c *Client) downloadFromURL(
 				return fmt.Errorf(
 					"failed to create request: %w", reqErr)
 			}
-			resp, doErr := c.httpClient.Do(req)
+			resp, doErr := c.httpClient.Do(req) //nolint:gosec // G704: host is fixed by the export URL templates
 			if doErr != nil {
 				return doErr
 			}

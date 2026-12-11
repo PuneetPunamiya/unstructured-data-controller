@@ -108,7 +108,7 @@ func (p *GenericProvider) ExchangeCode(ctx context.Context, code, callbackURL st
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.Header.Set("Accept", "application/json")
 
-	resp, err := p.httpClient.Do(req)
+	resp, err := p.httpClient.Do(req) //nolint:gosec // G704: endpoint is operator configuration, not request input
 	if err != nil {
 		return nil, fmt.Errorf("calling token endpoint: %w", err)
 	}
@@ -140,7 +140,7 @@ func (p *GenericProvider) RefreshToken(ctx context.Context, refreshToken string)
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.Header.Set("Accept", "application/json")
 
-	resp, err := p.httpClient.Do(req)
+	resp, err := p.httpClient.Do(req) //nolint:gosec // G704: endpoint is operator configuration, not request input
 	if err != nil {
 		return nil, fmt.Errorf("calling token endpoint for refresh: %w", err)
 	}
@@ -171,7 +171,7 @@ func (p *GenericProvider) IntrospectToken(ctx context.Context, token string) (*I
 	req.Header.Set("Accept", "application/json")
 	req.SetBasicAuth(p.clientID, p.clientSecret)
 
-	resp, err := p.httpClient.Do(req)
+	resp, err := p.httpClient.Do(req) //nolint:gosec // G704: endpoint is operator configuration, not request input
 	if err != nil {
 		return nil, fmt.Errorf("calling introspection endpoint: %w", err)
 	}

@@ -325,7 +325,7 @@ func (c *Client) sendWithAuthFallback(
 	}
 
 	logger.Info("sending request to docling service", "url", endpoint)
-	resp, err := httpClient.Do(req)
+	resp, err := httpClient.Do(req) //nolint:gosec // G704: endpoint is operator configuration, not request input
 	if err != nil {
 		return nil, fmt.Errorf("failed to send request: %w", err)
 	}
@@ -339,7 +339,7 @@ func (c *Client) sendWithAuthFallback(
 		if err != nil {
 			return nil, fmt.Errorf("failed to create request: %w", err)
 		}
-		resp, err = httpClient.Do(req)
+		resp, err = httpClient.Do(req) //nolint:gosec // G704: endpoint is operator configuration, not request input
 		if err != nil {
 			return nil, fmt.Errorf("failed to send request: %w", err)
 		}
